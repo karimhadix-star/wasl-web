@@ -43,6 +43,31 @@
 
   <title>وصل</title>
   <link rel="manifest" href="manifest.json">
+  <script>
+    // Install-as-app helpers used by the Flutter UI (see lib/core/pwa).
+    window.__waslPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__waslPrompt = e;
+    });
+    window.waslCanInstall = function () { return !!window.__waslPrompt; };
+    window.waslIsStandalone = function () {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+    };
+    window.waslIsIos = function () {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    };
+    window.waslInstall = async function () {
+      var p = window.__waslPrompt;
+      if (!p) return false;
+      p.prompt();
+      var r = await p.userChoice;
+      window.__waslPrompt = null;
+      return r.outcome === 'accepted';
+    };
+  </script>
 </head>
 <body>
   <!--
