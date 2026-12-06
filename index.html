@@ -59,6 +59,28 @@
       return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     };
+    // Paste (Ctrl+V) images into the chat.
+    window.__waslPasted = [];
+    window.waslTakePasted = function () {
+      var out = window.__waslPasted; window.__waslPasted = []; return out;
+    };
+    document.addEventListener('paste', function (e) {
+      var items = (e.clipboardData && e.clipboardData.items) || [];
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (it.kind === 'file' && it.type.indexOf('image/') === 0) {
+          let f = it.getAsFile();
+          if (!f) continue;
+          f.arrayBuffer().then(function (buf) {
+            window.__waslPasted.push({
+              name: f.name || 'pasted.png', type: f.type,
+              data: new Uint8Array(buf)
+            });
+            if (window.waslPasteHook) window.waslPasteHook();
+          });
+        }
+      }
+    });
     window.waslInstall = async function () {
       var p = window.__waslPrompt;
       if (!p) return false;
