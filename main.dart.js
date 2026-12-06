@@ -132110,7 +132110,7 @@ case 8:l=d
 s=9
 return A.d(n.f.zU(l),$async$qN)
 case 9:s=10
-return A.d(n.pE(a,A.t(["type","offer","call_id",m,"video",b,"sdp",l.a],t.N,t.z)),$async$qN)
+return A.d(n.pE(a,A.t(["kind","offer","call_id",m,"video",b,"sdp",l.a],t.N,t.z)),$async$qN)
 case 10:n.as=A.c5(B.Fu,new A.apy(n))
 p=2
 s=6
@@ -132150,7 +132150,7 @@ case 10:m=b
 s=11
 return A.d(n.f.zU(m),$async$o6)
 case 11:s=12
-return A.d(n.pE(i.b,A.t(["type","answer","call_id",i.a,"sdp",m.a],t.N,t.z)),$async$o6)
+return A.d(n.pE(i.b,A.t(["kind","answer","call_id",i.a,"sdp",m.a],t.N,t.z)),$async$o6)
 case 12:p=2
 s=6
 break
@@ -132175,7 +132175,7 @@ aRu(a){var s=0,r=A.o(t.H),q,p=this,o
 var $async$q6=A.k(function(b,c){if(b===1)return A.l(c,r)
 for(;;)switch(s){case 0:o=p.e
 if(o==null){s=1
-break}p.pE(o.b,A.t(["type","hangup","call_id",o.a],t.N,t.z))
+break}p.pE(o.b,A.t(["kind","hangup","call_id",o.a],t.N,t.z))
 s=3
 return A.d(p.mR(a),$async$q6)
 case 3:case 1:return A.m(q,r)}})
@@ -132243,7 +132243,7 @@ var $async$pC=A.k(function(b,c){if(b===1)return A.l(c,r)
 for(;;)switch(s){case 0:i=a.h(0,"payload")
 if(i==null)i=a
 t.f.a(i)
-o=A.aX(i.h(0,"type"))
+o=A.aX(i.h(0,"kind"))
 n=A.aX(i.h(0,"call_id"))
 m=A.aX(i.h(0,"from"))
 if(o==null||n==null||m==null){s=1
@@ -132260,7 +132260,7 @@ case"busy":s=9
 break
 default:s=4
 break}break
-case 5:if(l!=null){p.pE(m,A.t(["type","busy","call_id",n],t.N,t.z))
+case 5:if(l!=null){p.pE(m,A.t(["kind","busy","call_id",n],t.N,t.z))
 s=1
 break}p.z=new A.qN(A.ah(i.h(0,"sdp")),"offer")
 B.c.a3(p.Q)
@@ -132710,7 +132710,7 @@ $S:0}
 A.aps.prototype={
 $1(a){var s=this.a,r=s.e
 if(r==null||a.a==null)return
-s.pE(r.b,A.t(["type","ice","call_id",r.a,"candidate",a.a,"sdp_mid",a.b,"sdp_mline_index",a.c],t.N,t.z))},
+s.pE(r.b,A.t(["kind","ice","call_id",r.a,"candidate",a.a,"sdp_mid",a.b,"sdp_mline_index",a.c],t.N,t.z))},
 $S:888}
 A.apt.prototype={
 $1(a){var s,r=a.b
